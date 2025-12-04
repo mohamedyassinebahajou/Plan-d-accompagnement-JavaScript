@@ -1,123 +1,129 @@
 
-# Plan d'accompagnement pour méthodes JavaScript
+# Activité d'apprentissage : Découverte des méthodes JavaScript
 
-## Synthèse technique des méthodes
+## **Mission : Le Carnet du Développeur**
 
-### 1. **Méthodes de Recherche**
+### **Scénario**
+Vous êtes un nouvel développeur dans une startup tech. Votre mentor vous a confié un **carnet d'apprentissage** à remplir pour maîtriser les méthodes JavaScript essentielles. Chaque méthode est un nouvel outil dans votre boîte à outils !
 
--   **filter()**
--   **find()** 
--   **findIndex()** 
--   **indexOf()**
--   **includes()** 
--   **some()**  
--   **every()** 
-    
+----------
 
-### 2. **Méthodes de Transformation**
+##  **PHASE 1 : L'EXPLORATION (Travail individuel - 1 semaine)**
 
--   **map()** 
-    
--   **reduce()** 
-    
--   **forEach()**
-    
--   **sort()** 
-    
--   **slice()** 
-    
--   **splice()** 
-    
--   **join()** 
-    
--   **split()** 
-    
+### **Votre matériel :** Le Carnet des Méthodes (à remplir)
 
-### 3. **Méthodes de Manipulation de Tableau**
+Pour **chaque méthode**, répondez dans votre carnet :
 
--   **push()**
-    
--   **pop()**
-    
--   **shift()** 
-    
--   **unshift()**
-    
+#### **Fiche Méthode #__** (exemple pour `.filter()`)
 
-### 4. **Boucles et Itérations**
+// ==============================
+// MÉTHODE : [Nom de la méthode]
+// ==============================
 
--   **for...of** 
-    
--   **for...in** 
-    
--   **Set**
-    
+//  **1. MA DÉFINITION PERSONNELLE**
+// (Écris avec tes propres mots)
 
-## Plan pédagogique en 3 étapes
+//  **2. PARAMÈTRES ACCEPTÉS**
+// Qu'est-ce que je peux mettre entre les parenthèses ?
 
-### Étape 1 : Travail autonome (1 semaine)
+//  **3. CE QU'ELLE RETOURNE**
+// Qu'est-ce qu'elle me donne en retour ?
 
-**Consigne** : Étudier chaque méthode selon cette grille :
+//  **4. QUAND L'UTILISER ?**
+// Dans quelles situations cette méthode est utile ?
 
-1.  **Définition et rôle** : À quoi sert cette méthode ?
-    
-2.  **Paramètres** : Quels arguments accepte-t-elle ?
-    
-3.  **Valeur retournée** : Que renvoie-t-elle ?
-    
-4.  **3 exemples concrets** :
-    
-    -   Sur un tableau
-        
-    -   Sur une string
-        
-    -   Sur un objet (quand applicable)
-        
+//  **5. CE QU'ELLE NE FAIT PAS**
+// Les erreurs à éviter
 
-### Étape 2 : Session de validation individuelle (30 min/personne)
+----------
 
-**Format** : Validation one-to-one avec démonstration
+##  **CHALLENGE 1 : Les 3 Visages d'une Méthode**
 
-**Questions types** :
+Pour chaque méthode, trouve **3 utilisations différentes** :
 
-1.  "Peux-tu m'expliquer la différence entre `map()` et `forEach()` ?"
-    
-2.  "Quand utiliserais-tu `find()` plutôt que `filter()` ?"
-    
-3.  "Montre-moi comment transformer un tableau d'objets avec `reduce()`"
-    
-4.  "Comment vérifier si tous les éléments d'un tableau satisfont une condition ?"
-    
-5.  "Différence entre `slice()` et `splice()` ?"
-    
+### **Exemple pour `.filter()` :**
 
-**Exercices pratiques pendant la session** :
+// SUR UN TABLEAU
+const étudiants = [
+  { nom: "Alice", note: 15, présent: true },
+  { nom: "Bob", note: 8, présent: false },
+  { nom: "Charlie", note: 18, présent: true }
+];
 
-// Exemple 1 : À partir de ce tableau, utilise la bonne méthode pour...
+// Mon code :
+const présents = étudiants.filter(étudiant => étudiant.présent);
+// Résultat attendu : [{Alice}, {Charlie}]
+
+// SUR UNE STRING
+const phrase = "Je suis développeur web";
+
+// Mon code :
+const motsLongs = phrase.split(' ').filter(mot => mot.length > 3);
+// Résultat attendu : ["suis", "développeur"]
+
+// SUR UN OBJET
+const config = { theme: "dark", lang: "fr", notifications: true };
+
+// Mon code :
+const configActives = Object.entries(config)
+  .filter(([clé, valeur]) => valeur === true)
+  .reduce((acc, [clé, valeur]) => ({ ...acc, [clé]: valeur }), {});
+// Résultat attendu : {notifications: true}
+
+**Attention !** Certaines méthodes ne fonctionnent pas directement sur les strings ou objets. Trouve des astuces !
+
+----------
+
+## **PHASE 2 : Le Laboratoire**
+
+### **Atelier Pratique - Niveau 1**
+
+// DONNÉES DE DÉPART
 const produits = [
-  { nom: "Laptop", prix: 1000, stock: 5 },
-  { nom: "Phone", prix: 500, stock: 0 },
-  { nom: "Tablet", prix: 300, stock: 10 }
+  { id: 1, nom: "Ordinateur", prix: 999, catégorie: "électronique", stock: 5 },
+  { id: 2, nom: "T-shirt", prix: 25, catégorie: "vêtement", stock: 0 },
+  { id: 3, nom: "Livre JS", prix: 35, catégorie: "livre", stock: 12 }
 ];
 
-// 1. Trouver les produits en stock
-// 2. Calculer la valeur totale du stock
-// 3. Créer un tableau des noms uniquement
+//  TES MISSIONS :
+// 1. Trouve tous les produits en stock (stock > 0)
+// 2. Calcule le prix total de tous les produits
+// 3. Crée un tableau des noms de produits en majuscules
+// 4. Vérifie si tous les produits coûtent plus de 20€
+// 5. Trouve le produit avec l'id 2
+// 6. Ajoute un nouveau produit à la fin
+// 7. Enlève le premier produit
+// 8. Trie les produits par prix (croissant)
 
-### Étape 3 : Défi d'application (Test final)
+### ** Atelier Pratique - Niveau 2 (Expert)**
 
-**Mission** : Créer une fonction de gestion de bibliothèque
 
-// Données de départ
-const livres = [
-  { titre: "JS pour débutants", pages: 200, lu: true },
-  { titre: "React avancé", pages: 350, lu: false },
-  { titre: "Algorithmes", pages: 450, lu: true }
+// SIMULATEUR DE PANIER D'ACHAT
+const panier = [];
+const catalogue = [
+  { id: "A1", nom: "Pomme", prix: 1.5, promo: false },
+  { id: "A2", nom: "Banane", prix: 2, promo: true },
+  { id: "B1", nom: "Lait", prix: 3.5, promo: false }
 ];
 
-// Tâches à accomplir :
-// 1. Filtrer les livres non lus
-// 2. Calculer le total de pages lues
-// 3. Trier par nombre de pages
-// 4. Vérifier si tous les livres ont plus de 150 pages
-// 5. Créer un résumé statistique
+//  TON DÉFI : Crée ces fonctions
+function ajouterAuPanier(idProduit, quantité) {
+  //  trouver le produit
+  //   l'ajouter au panier
+}
+
+function calculerTotal() {
+  //    calculer le total
+}
+
+function appliquerPromotion() {
+  //  appliquer 10% de réduction sur les produits en promo
+}
+
+function produitsChers(seuil) {
+  //  trouver les produits au-dessus du seuil
+}
+
+function viderPanier() {
+  //   vider le panier
+}
