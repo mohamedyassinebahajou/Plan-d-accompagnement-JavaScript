@@ -108,8 +108,6 @@ const produits = [
 
 **Mission** : Créer une fonction de gestion de bibliothèque
 
-javascript
-
 // Données de départ
 const livres = [
   { titre: "JS pour débutants", pages: 200, lu: true },
